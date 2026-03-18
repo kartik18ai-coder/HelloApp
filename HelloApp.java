@@ -1,7 +1,6 @@
-
 public class HelloApp {
     public static void main(String[] args) {
-        //UC1:simple console output
-        System.out.println("Hello, World!");
+        String name = args[0]; // reads first command-line argument
+        System.out.println("Hello, " + name + "!");
     }
 }
