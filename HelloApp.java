@@ -1,24 +1,21 @@
 public class HelloApp {
     public static void main(String[] args) {
-
-        // If no arguments → default message
-        if (args.length == 0) {
-            System.out.println("Hello, World!");
-        } else {
-            String result = "Hello ";
-
-            // Enhanced for loop to add names
+        // UC6: Handle multiple names using substring to clean the output
+        if (args.length > 0) {
+            StringBuilder names = new StringBuilder();
+            
+            // Use enhanced for loop to add each name and a comma
             for (String name : args) {
-                result += name + ", ";
+                names.append(name).append(", ");
             }
 
-            // Remove last ", " using substring
-            result = result.substring(0, result.length() - 2);
-
-            // Add exclamation mark
-            result += "!";
-
-            System.out.println(result);
+            // Remove the trailing delimiter (the last ", ")
+            // substring(0, length - 2) removes the last 2 characters
+            String finalNames = names.substring(0, names.length() - 2);
+            
+            System.out.println("Hello, " + finalNames + "!");
+        } else {
+            System.out.println("Hello, World!");
         }
     }
 }
